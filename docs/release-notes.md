@@ -5,4 +5,4 @@ __CHANGES__
 ### Download
 - `flint2-neophoenix-sysupgrade.bin`: update from the dashboard, or flash it in the U-Boot recovery page.
 - SHA-256: `__SHA256__`
-- Install, recovery and going back to GL.iNet firmware: [docs/recovery.md](https://github.com/misal1337/gl-mt6000-openwrt/blob/main/docs/recovery.md)
+- Install, recovery and going back to GL.iNet firmware: [docs/recovery.md](https://github.com/saptarshibarat/gl-mt6000-openwrt/blob/main/docs/recovery.md)

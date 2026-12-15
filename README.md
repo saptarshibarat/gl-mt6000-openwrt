@@ -4,7 +4,7 @@
 
 Open-source firmware for the **GL.iNet Flint 2 (GL-MT6000)** home router: OpenWrt with a clean, familiar web interface. No GL.iNet software and no cloud services: the router contacts only what you turn on. Free, with updates from this page's releases.
 
-> 1.15 is the first release for this router. It is built from the same source as the Beryl 7 and Beryl AX firmware, but has not been run on a Flint 2 yet. Please report what you find under [Issues](../../issues).
+> 1.16 is the first release for this router. It is built from the same source as the Beryl 7 and Beryl AX firmware, but has not been run on a Flint 2 yet. Please report what you find under [Issues](../../issues).
 
 ## Features
 

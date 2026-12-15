@@ -1,0 +1,58 @@
+# GL.iNet Flint 2 (GL-MT6000): flashing, recovery, going back to GL.iNet firmware
+
+Nothing here needs the case opened or a serial (UART) cable. The Flint 2 has a
+recovery web page in its bootloader (U-Boot), and neither this firmware nor
+GL.iNet's ever overwrites that bootloader: an update writes only the kernel and
+root file system partitions of the built-in eMMC storage.
+
+Never flash an OpenWrt `factory.bin` here: it is for OpenWrt's own bootloader,
+and OpenWrt warns that it can brick the router. Use `sysupgrade.bin` files only.
+
+## The U-Boot recovery page
+
+1. Use a PC with an Ethernet port. Disconnect the PC from Wi-Fi and turn off
+   any VPN on it (Tailscale too).
+2. Give the PC's Ethernet adapter a fixed address:
+   - IP address **192.168.1.2**, subnet mask **255.255.255.0**, no gateway, no DNS.
+   - Windows: Settings > Network & internet > Ethernet > IP assignment > Edit > Manual > IPv4.
+3. Unplug the Flint 2's power. Connect the PC to **LAN 2, LAN 3 or
+   LAN 4** (not WAN and not WAN/LAN 1). Leave the other ports and USB unconnected.
+4. Press and hold the **Reset** button, then plug the power in while holding it.
+5. Keep holding until the LED **flashes blue 6 times and then turns solid white**
+   (about 5-10 seconds), then release.
+6. Open **http://192.168.1.1** in a browser (Chrome or Edge; use a private window
+   if an old page is cached).
+7. Choose the firmware file, upload it, and confirm. **Do not power off.** The
+   router writes the image and restarts by itself, about 3 minutes.
+8. Set the PC's Ethernet adapter back to automatic (DHCP).
+
+If http://192.168.1.1 does not open: check the PC's address is 192.168.1.2,
+check the cable is in LAN 2, 3 or 4, and repeat from step 4 (the LED sequence must be
+blue ×6 then white).
+
+## Installing this firmware
+
+From GL.iNet's firmware, either:
+- **U-Boot page (recommended):** follow the steps above and upload
+  `flint2-neophoenix-sysupgrade.bin`.
+- **Or** GL.iNet's web UI > System > Upgrade > Local Upgrade with the same file,
+  **with "Keep Settings" turned off**. If that page refuses the file, use the U-Boot page.
+
+After about 3 minutes, set the PC back to DHCP and open **https://192.168.8.1**
+(accept the certificate warning: the certificate is made by the router itself).
+The setup wizard asks for a root password first.
+
+Later updates: Settings > Updates in the web UI (settings kept), or upload a new
+`flint2-neophoenix-sysupgrade.bin` there by hand.
+
+## Going back to GL.iNet firmware
+
+1. Download a **stable** GL.iNet firmware for the Flint 2 (GL-MT6000) from
+   https://dl.gl-inet.com/router/mt6000/stable (pick the version you want;
+   the newest is at the top). Check its SHA-256
+   against the one shown there (Windows: `certutil -hashfile <file> SHA256`).
+2. Flash it with the **U-Boot recovery page** above (steps 1-8). Do not use
+   OpenWrt's own upgrade page for GL.iNet firmware.
+3. After about 3 minutes, set the PC back to DHCP and open **http://192.168.8.1**.
+   The router is as new: GL.iNet's first-run wizard asks for language and
+   admin password. All settings from this firmware are gone.
